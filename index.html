@@ -513,7 +513,7 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-publication-05" data-source="05.json" data-payload-src="./data-payloads/publication-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-06" data-source="06.json" data-payload-src="./data-payloads/publication-06.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-07" data-source="07.json" data-payload-src="./data-payloads/publication-07.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-fanac1"></script>
+<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-fanac2"></script>
 <script type="application/gzip" id="payload-luminist-scans" data-source="luminist-scans.json" data-payload-src="./data-payloads/luminist-scans.gz.b64.txt"></script>
 <script>
 "use strict";
@@ -764,7 +764,8 @@ function reviewDate(r) {
 
 function reviewReference(r) {
   const links = [];
-  if (r.reviewKind === 'story') {
+  if (r.reviewLabel) links.push(esc(r.reviewLabel));
+  else if (r.reviewKind === 'story') {
     const magazine = r.container === 'February magazine survey' || r.container === 'The “Best” Anthologies, 1973';
     links.push(magazine ? esc(r.container) : 'In the review of ' + publicationTitle(r.container));
   } else if (r.reviewKind === 'reprint') {
@@ -793,6 +794,10 @@ function reviewPublication(r) {
       '<span class="subline">'+esc(s.pages)+'</span>'+
       [publicationRecordControl(p),coverArtLink(p,'Cover art','inline')].filter(Boolean).join(' ');
   });
+  if (r.originalScan) {
+    const s = r.originalScan;
+    links.push('<span class="subline">Earlier printing in '+comparisonLink(s.url,publicationTitle(s.issue)) +', '+esc(s.dateLabel)+', '+esc(s.pages)+'</span>');
+  }
   const others = r.publications.filter(p=>!p.fanac);
   if (others.length) links.push(materialPubLinks({publications:others}));
   return links.join('<br>');
@@ -800,7 +805,7 @@ function reviewPublication(r) {
 
 function reviewSearchText(r) {
   return researchNormalizeQuery([r.title, r.plainTitle, r.date, displayDate(r.date), r.reviewKind, r.container,
-    r.originalPublication, r.bylineNote, r.titleId, r.reviewKey, r.bibliographyId, r.note,
+    r.originalPublication, r.reviewLabel, r.originalScan?.issue, r.originalScan?.dateLabel, r.originalScan?.pages, r.bylineNote, r.titleId, r.reviewKey, r.bibliographyId, r.note,
     ...(r.subjects||[]).map(s=>s.plainTitle || s.title),
     ...(r.reviewers||[]).map(p=>p.name),
     ...(r.variantRecord?.reviewers||[]).map(p=>p.name), r.variantRecord?.titleId,
@@ -8062,7 +8067,7 @@ function researchWorkDocument(work) {
     if (!review.reviewKey) continue;
     const scan = review.publications[0]?.fanac;
     parts.push(researchSearchPart('metadata', researchMetadataText([
-      ...(review.reviewers||[]).map(p=>p.name), scan?.issue, scan?.dateLabel, review.container, 'FANAC'
+      ...(review.reviewers||[]).map(p=>p.name), scan?.issue, scan?.dateLabel, review.container, review.reviewLabel, review.originalScan?.issue, review.originalScan?.dateLabel, 'FANAC'
     ])));
   }
   for (const row of researchFamilyCompletionRows(work)) parts.push(...researchCompletionDocument(row));
