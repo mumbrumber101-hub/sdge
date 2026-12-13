@@ -318,6 +318,23 @@ dialog.glossary-popover .dialog-head{border-bottom:1px solid var(--line);padding
 .completion-controls,.extension-toolbar{padding:22px;gap:18px 24px}
 .completion-controls label,.extension-toolbar label{min-width:0}
 #materials-content td{padding:20px 16px;line-height:1.6}
+#view-materials .check{margin:0;min-height:44px;cursor:pointer}
+#materials-scans-only{width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;margin:0;padding:0;cursor:pointer}
+#materials-content td.repeat-work{display:none}
+#materials-content td[rowspan]{vertical-align:top}
+#materials-content td[rowspan]>.record-link{position:sticky;top:12px}
+#materials-content .issue-title-link,.review-citations .issue-title-link{overflow-wrap:anywhere}
+#materials-content .subline .record-link{font-size:inherit}
+@media(max-width:800px){
+ #materials-content td.repeat-work{display:block}
+ .review-citations .table-wrap{overflow:visible}
+ .review-citations table{display:block;min-width:0;width:100%}
+ .review-citations thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .review-citations tbody{display:block}
+ .review-citations tr{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);padding:14px 0}
+ .review-citations td{display:block;min-width:0;border:0;padding:0;overflow-wrap:anywhere}
+ .review-citations td:nth-child(2){font-weight:600}
+}
 #materials-content th{padding:16px;font-size:12px;line-height:1.5}
 #materials-content .record-link{font-size:23px;line-height:1.25}
 #materials-content .subline{font-size:13px;line-height:1.6;margin-top:7px}
@@ -451,9 +468,9 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <div class="compare-bar hidden" id="compare-bar"><span><b id="compare-count">0</b> records selected for comparison</span><div class="actions"><button class="btn" id="open-compare">Compare</button><button class="btn" id="clear-compare">Clear</button></div></div>
 <script type="application/gzip" id="payload-tulsa-archive" data-source="tulsa_archive.json" data-payload-src="./data-payloads/tulsa-archive.gz.b64.txt?v=20261213-composition1"></script>
 <script type="application/gzip" id="payload-overview" data-source="overview.json" data-payload-src="./data-payloads/overview.gz.b64.txt?v=20261212-debonair"></script>
-<script type="application/gzip" id="payload-catalog" data-source="catalog.json" data-payload-src="./data-payloads/catalog.gz.b64.txt?v=20261212-debonair"></script>
+<script type="application/gzip" id="payload-catalog" data-source="catalog.json" data-payload-src="./data-payloads/catalog.gz.b64.txt?v=20261213-fanac1"></script>
 <script type="application/gzip" id="payload-publications" data-source="publications.json" data-payload-src="./data-payloads/publications.gz.b64.txt?v=20261212-debonair"></script>
-<script type="application/gzip" id="payload-people" data-source="people.json" data-payload-src="./data-payloads/people.gz.b64.txt"></script>
+<script type="application/gzip" id="payload-people" data-source="people.json" data-payload-src="./data-payloads/people.gz.b64.txt?v=20261213-fanac1"></script>
 <script type="application/gzip" id="payload-completion" data-source="completion_dates.json" data-payload-src="./data-payloads/completion.gz.b64.txt?v=20261213-manuscripts2"></script>
 <script type="application/gzip" id="payload-synopses" data-source="story-database.html" data-payload-src="./data-payloads/synopses.gz.b64.txt?v=20261113-prose73"></script>
 <script type="application/gzip" id="payload-title-00" data-source="00.json" data-payload-src="./data-payloads/title-00.gz.b64.txt"></script>
@@ -463,7 +480,7 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-title-04" data-source="04.json" data-payload-src="./data-payloads/title-04.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-title-05" data-source="05.json" data-payload-src="./data-payloads/title-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-title-06" data-source="06.json" data-payload-src="./data-payloads/title-06.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-title-07" data-source="07.json" data-payload-src="./data-payloads/title-07.gz.b64.txt"></script>
+<script type="application/gzip" id="payload-title-07" data-source="07.json" data-payload-src="./data-payloads/title-07.gz.b64.txt?v=20261213-fanac1"></script>
 <script type="application/gzip" id="payload-title-08" data-source="08.json" data-payload-src="./data-payloads/title-08.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-title-09" data-source="09.json" data-payload-src="./data-payloads/title-09.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-title-10" data-source="10.json" data-payload-src="./data-payloads/title-10.gz.b64.txt"></script>
@@ -491,12 +508,12 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-publication-00" data-source="00.json" data-payload-src="./data-payloads/publication-00.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-01" data-source="01.json" data-payload-src="./data-payloads/publication-01.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-02" data-source="02.json" data-payload-src="./data-payloads/publication-02.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-publication-03" data-source="03.json" data-payload-src="./data-payloads/publication-03.gz.b64.txt"></script>
+<script type="application/gzip" id="payload-publication-03" data-source="03.json" data-payload-src="./data-payloads/publication-03.gz.b64.txt?v=20261213-fanac1"></script>
 <script type="application/gzip" id="payload-publication-04" data-source="04.json" data-payload-src="./data-payloads/publication-04.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-05" data-source="05.json" data-payload-src="./data-payloads/publication-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-06" data-source="06.json" data-payload-src="./data-payloads/publication-06.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-07" data-source="07.json" data-payload-src="./data-payloads/publication-07.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-manuscripts2"></script>
+<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-fanac1"></script>
 <script type="application/gzip" id="payload-luminist-scans" data-source="luminist-scans.json" data-payload-src="./data-payloads/luminist-scans.gz.b64.txt"></script>
 <script>
 "use strict";
@@ -669,7 +686,7 @@ function expansionLoading(target){$(target).innerHTML='<div class="empty">Loadin
 function publicationId(item){return Number(item?.pubId??item?.pub_id??item?.id??item?.record?.pub_id)}
 function publicationCoverUrl(item){const id=publicationId(item);return researchText(item?.coverUrl||item?.record?.pub_frontimage||state.coverByPubId?.get(id)||'')}
 function coverArtLink(item,label='Cover art',extraClass=''){const url=publicationCoverUrl(item),id=publicationId(item);return url?`<a class="cover-link ${attr(extraClass)}" data-cover-pub="${Number.isFinite(id)?id:''}" href="${attr(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:''}
-function issueScanData(item){const id=publicationId(item);return Number.isFinite(id)?state.luministScanByPubId?.get(id)||null:null}
+function issueScanData(item){if(item?.fanac?.url)return item.fanac;const id=publicationId(item);return Number.isFinite(id)?state.luministScanByPubId?.get(id)||null:null}
 
 
 function sourceStrip(chips){return `<div class="source-chips">${chips.filter(Boolean).join('')}</div>`}
@@ -719,15 +736,135 @@ function materialRecordLinks(g,label='Record'){const render=r=>`${materialRecord
 
 function materialPubLinks(g,limit=3){const groups=g.publicationGroups||groupedMaterialPublications(g.publications||[]),shown=groups.slice(0,limit).map(materialPublicationLine).join('<br>'),more=groups.slice(limit).map(materialPublicationLine).join('<br>');return (shown||'<span class="subline">No retained publication</span>')+(more?`<details class="inline-more"><summary>Show ${nf.format(groups.length-limit)} more publications</summary>${more}</details>`:'')}
 function materialRecordNos(g){return g.titleIds.length?g.titleIds.map(id=>`T ${id}`).join('; '):'No title record'}
-function filteredMaterialGroups(){const valid=new Set(['reviews','reviewsBy']),mode=valid.has(state.materialView)?state.materialView:'reviews',q=researchSearch(state.materialQuery||''),groups=groupedMaterials(mode,materialsDataset(mode).filter(x=>researchHas(x,q)));state.materialView=mode;return state.materialScansOnly?groups.filter(g=>(g.publicationGroups||[]).some(pg=>(pg.issueRecords||[]).length)):groups}
-function renderMaterials(){if(!expansionReady())return expansionLoading('#materials-content');const mode=new Set(['reviews','reviewsBy']).has(state.materialView)?state.materialView:'reviews';state.materialView=mode;let data=filteredMaterialGroups();const limited=researchLimited(data,400);let rows=[];if(mode==='reviews'){rows=limited.rows.map(g=>`<tr><td>${researchTitleButton(g.primary)}<span class="subline">${esc(materialDateDisplay(g))}</span></td><td>${materialPeople(g.reviewers)}</td><td>${materialRecordLinks(g,'Review')}</td><td>${materialPubLinks(g)}</td></tr>`);$('#materials-content').innerHTML=researchTable(['Reviewed work','Reviewer','Review records','Publication'],rows)}else{rows=limited.rows.map(g=>`<tr><td>${researchTitleButton(g.primary)}<span class="subline">${esc(materialDateDisplay(g))}</span></td><td>${materialRecordLinks(g,'Review')}</td><td>${materialPubLinks(g)}</td></tr>`);$('#materials-content').innerHTML=researchTable(['Work reviewed','Review by Lafferty','Publication'],rows)}if(limited.limited)$('#materials-content').insertAdjacentHTML('beforeend',`<p class="limit-note">Showing ${nf.format(limited.limit)} of ${nf.format(limited.total)} grouped reviews. Use search or export for the complete visible set.</p>`);bindResearchRows()}
+// Keep one source record per review. Index the specific page for each discussion
+// without turning it into a separate publication or assigning a fictitious ISFDB ID.
+function reviewEntries(records, mode) {
+  if (mode !== 'reviews') return records;
+  return records.flatMap(r => {
+    if (r.printedReviewId) return [];
+    if (!r.reviewKey || r.subjects.length < 2) return [r];
+    return r.subjects.map(subject => {
+      const entry = {...r, subjects:[subject]};
+      if (subject.discussion) {
+        entry.reviewKind = 'story';
+        entry.container = r.subjects[0].plainTitle;
+        entry.publications = r.publications.map(p => p.fanac
+          ? {...p, fanac:{...p.fanac, ...subject.discussion}} : p);
+        if (!r.titleId) entry.sourceUrl = subject.discussion.url;
+      }
+      return entry;
+    });
+  });
+}
+
+function reviewDate(r) {
+  const scan = r.publications?.find(p=>p.fanac)?.fanac;
+  return esc(scan?.dateLabel || displayDate(r.date));
+}
+
+function reviewReference(r) {
+  const links = [];
+  if (r.reviewKind === 'story') {
+    const magazine = r.container === 'February magazine survey' || r.container === 'The “Best” Anthologies, 1973';
+    links.push(magazine ? esc(r.container) : 'In the review of ' + publicationTitle(r.container));
+  } else if (r.reviewKind === 'reprint') {
+    links.push('“' + esc(r.title) + '”<span class="subline">' + comparisonLink(r.reprintEvidence, 'Reprinted from ' + publicationTitle(r.originalPublication) + ' (' + esc(displayDate(r.date)) + ')') + '</span>');
+  } else if (!r.titleId) {
+    links.push('Book review');
+  }
+  if (r.titleId) links.push(materialRecordLink(r, r.type === 'ESSAY' ? 'Essay' : 'Review'));
+  if (r.variantRecord) links.push('<span class="subline">'+materialRecordLink(r.variantRecord,'Name variant')+'</span>');
+  return links.join('<br>');
+}
+
+function reviewByline(r) {
+  if (r.bylineNote) return '<span class="subline">'+esc(r.bylineNote)+'</span>';
+  const variant = r.variantRecord ? '<span class="subline">'+materialPeople(r.variantRecord.reviewers)+'</span>' : '';
+  return materialPeople(r.reviewers) + variant;
+}
+
+function reviewPublication(r) {
+  const fanac = (r.publications||[]).filter(p=>p.fanac);
+  if (!fanac.length) return materialPubLinks({publications:r.publications||[]});
+  const links = fanac.map(p => {
+    const s = p.fanac;
+    return '<a class="record-link issue-title-link" rel="noopener" target="_blank" href="'+attr(s.url)+'">'+
+      publicationTitle(s.issue)+'<span class="scan-badge">FANAC</span></a>'+
+      '<span class="subline">'+esc(s.pages)+'</span>'+
+      [publicationRecordControl(p),coverArtLink(p,'Cover art','inline')].filter(Boolean).join(' ');
+  });
+  const others = r.publications.filter(p=>!p.fanac);
+  if (others.length) links.push(materialPubLinks({publications:others}));
+  return links.join('<br>');
+}
+
+function reviewSearchText(r) {
+  return researchNormalizeQuery([r.title, r.plainTitle, r.date, displayDate(r.date), r.reviewKind, r.container,
+    r.originalPublication, r.bylineNote, r.titleId, r.reviewKey, r.bibliographyId, r.note,
+    ...(r.subjects||[]).map(s=>s.plainTitle || s.title),
+    ...(r.reviewers||[]).map(p=>p.name),
+    ...(r.variantRecord?.reviewers||[]).map(p=>p.name), r.variantRecord?.titleId,
+    ...(r.publications||[]).map(p=>[p.title,p.publisher,p.pubId,p.fanac?.issue,p.fanac?.dateLabel,p.fanac?.pages].join(' '))
+  ].filter(Boolean).join(' '));
+}
+
+function filteredMaterialGroups() {
+  const mode = state.materialView === 'reviewsBy' ? 'reviewsBy' : 'reviews';
+  state.materialView = mode;
+  const q = researchNormalizeQuery(state.materialQuery);
+  const entries = reviewEntries(materialsDataset(mode),mode).filter(r =>
+    (!state.materialScansOnly || (r.publications||[]).some(p=>issueScanData(p)?.url)) &&
+    (!q || reviewSearchText(r).includes(q) || researchNormalizeQuery(researchTitleText(materialPrimary(r,mode))).includes(q))
+  );
+  return groupedMaterials(mode,entries);
+}
+
+function renderMaterials() {
+  if (!expansionReady()) return expansionLoading('#materials-content');
+  const groups = filteredMaterialGroups(), by = state.materialView === 'reviewsBy';
+  const headers = by ? ['Work reviewed','Review by Lafferty','Publication'] : ['Reviewed work','Reviewer','Review records','Publication'];
+  const rows = [];
+  for (const g of groups) {
+    const title = g.primary.titleId ? researchTitleButton(g.primary) : publicationTitle(researchTitleText(g.primary));
+    for (const [i,r] of g.records.entries()) {
+      const cell = i ? '<td class="repeat-work">'+title+'</td>' : '<td rowspan="'+g.records.length+'">'+title+'</td>';
+      const reviewer = by ? '' : '<td>'+reviewByline(r)+'</td>';
+      rows.push('<tr>'+cell+reviewer+'<td>'+reviewReference(r)+'<span class="subline">'+reviewDate(r)+'</span></td><td>'+reviewPublication(r)+'</td></tr>');
+    }
+  }
+  $('#materials-content').innerHTML = researchTable(headers,rows);
+  bindResearchRows();
+}
+
+function workReviewsSection(work) {
+  if (!work) return '';
+  const ids = new Set(dossierTitleIds(work,work.canonicalTitleId));
+  const entries = reviewEntries(relatedReviewsForWork(work,work.canonicalTitleId),'reviews')
+    .filter(r=>r.subjects?.some(s=>ids.has(Number(s.titleId))));
+  if (!entries.length) return '';
+  const rows = entries.map(r=>'<tr><td>'+reviewDate(r)+'</td><td>'+reviewByline(r)+'</td><td>'+reviewReference(r)+'</td><td>'+reviewPublication(r)+'</td></tr>');
+  return '<section class="section research-addon review-citations"><h3>Reviews of this work</h3>'+
+    researchTable(['Date','Reviewer','Review','Publication'],rows)+'</section>';
+}
+
+function reviewSourceSection(id) {
+  const m = state.expansion.materials;
+  const r = [...m.reviewsOfLaffertyWorks,...m.reviewsWrittenByLafferty].find(row=>row.titleId===id && row.reviewKey);
+  if (!r) return '';
+  const links = r.subjects.map(s => s.titleId ? researchTitleButton(s) : publicationTitle(s.title));
+  const evidence = r.bylineSource ? '<p>'+comparisonLink(r.bylineSource,'Vector review index, p. 8')+' · '+comparisonLink(r.bylineKey,'Reviewer initials, p. 2')+'</p>' : '';
+  const byline = r.reviewers?.length ? reviewByline(r) : 'R. A. Lafferty';
+  return '<section class="section research-addon review-citations"><h3>Review source</h3><p>'+byline+
+    ' · '+reviewDate(r)+'</p><p>'+reviewPublication(r)+'</p><p>'+links.join(' · ')+'</p>'+evidence+'</section>';
+}
+
 function exportTranslationResults(){if(!expansionReady())return;const header=['title_id','translated_title','english_work_id','english_work','language','translator','date','type','publication_count','publication_ids'];const rows=filteredTranslationRecords().map(t=>[t.titleId,researchText(t.title),t.canonicalTitleId,researchText(t.canonicalTitle),t.language,t.translatorDisplay,t.date,t.type,t.publicationCount,(t.publicationIds||[]).join('; ')]);download('lafferty-translations.csv',[header,...rows].map(r=>r.map(csv).join(',')).join('\n'),'text/csv')}
 function exportVisibleMaterials(){if(!expansionReady())return;const mode=state.materialView||'reviews';download(`lafferty-materials-${mode}.json`,JSON.stringify(filteredMaterialGroups(),null,2))}
 function qualityCard(label,value,note){return `<div class="quality-card"><b>${esc(label)}</b><strong>${esc(value)}</strong><span>${esc(note)}</span></div>`}
 function qualityStatus(label,kind='pass'){return `<span class="quality-status ${attr(kind)}">${esc(label)}</span>`}
 function qualitySynopsisStats(){const records=state.synopses?.records||[],dash=String.fromCharCode(8212);let labels=0,breaks=0,dashes=0,status=0;for(const r of records){const raw=researchText(r.synopsis||'');if(/^\s*(?:\*\*)?\s*Synopsis\s*(?:\*\*)?\s*:/i.test(raw))labels+=1;if(/\r|\n/.test(raw))breaks+=1;if(raw.includes(dash))dashes+=1;if(/\b(?:unpublished|published in altered form|linked)\.?\s*$/i.test(raw))status+=1}return {records:records.length,linkedTitles:records.filter(r=>r.titleId).length,linkedCompletions:records.filter(r=>r.completionId).length,unreconciled:records.filter(r=>!r.titleId&&!r.completionId).length,leadingLabels:labels,paragraphBreaks:breaks,emDashCharacters:dashes,trailingStatusLabels:status}}
 function qualityCompletionStats(){const records=state.completion?.records||[],counts=state.completion?.counts||{};return {records:counts.records??records.length,novels:counts.novels??records.filter(r=>r.kind==='novel').length,stories:counts.stories??records.filter(r=>r.kind==='story').length,matched:counts.matched??records.filter(r=>r.matchedTitleId).length,unmatched:counts.unmatched??records.filter(r=>!r.matchedTitleId).length,unpublished:counts.unpublished??records.filter(r=>r.status==='unpublished').length,alteredForm:counts.alteredForm??records.filter(r=>r.status==='altered').length,publicationDateOnly:counts.publicationDateOnly??records.filter(r=>r.publicationDateOnly).length}}
-function qualityMaterialStats(){return [['reviews','Reviews of works'],['reviewsBy','Reviews by Lafferty'],['interviews','Interviews'],['essays','Essays and paratext'],['art','Cover art']].map(([mode,label])=>{const raw=materialsDataset(mode)||[],grouped=groupedMaterials(mode,raw);return {mode,label,records:raw.length,grouped:grouped.length,combinedRows:Math.max(0,raw.length-grouped.length)}})}
+function qualityMaterialStats(){return [['reviews','Reviews of works'],['reviewsBy','Reviews by Lafferty'],['interviews','Interviews'],['essays','Essays and paratext'],['art','Cover art']].map(([mode,label])=>{const raw=materialsDataset(mode)||[],grouped=groupedMaterials(mode,reviewEntries(raw,mode));return {mode,label,records:raw.length,grouped:grouped.length,combinedRows:Math.max(0,raw.length-grouped.length)}})}
 function qualityQARows(){const labels=typeof QA_LABELS==='undefined'?{}:QA_LABELS;return (state.overview?.qa||[]).filter(x=>!/award/i.test(x.check_name||'')).map(x=>({check:labels[x.check_name]||String(x.check_name||'').replaceAll('_',' '),failures:Number(x.failures||0),interpretation:x.interpretation||''}))}
 
 
@@ -757,7 +894,6 @@ function citationYear(value){const v=String(value||'');return validResearchDate(
 function cmsDossierCitationParts(id,data,work){const type=data.record.title_ttype,language=titleLanguageFor(id,data),title=researchText(data.displayTitle),authors=citationAuthors(data,work),first=firstAnyPublicationGroup(data),plainTitle=punctuatedTitle(title,type,language,'.',false),htmlTitle=punctuatedTitle(title,type,language,'.',true);let plain=`${authors}. ${plainTitle}`,html=`${esc(authors)}. ${htmlTitle}`;if(first){const p=first.primary,pubTitle=researchText(p.pub_title||p.title||p.plainTitle||''),date=displayDate(publicationGroupDate(first)),publisher=researchText(p.publisher_name||p.publisher||''),year=citationYear(publicationGroupDate(first));if(SHORT_TYPES.has(type)){plain+=` ${pubTitle}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ${publicationTitle(pubTitle)}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}else if(LONG_TYPES.has(type)){const tail=[publisher,year].filter(Boolean).join(', ');plain+=tail?` ${tail}.`:'';html+=tail?` ${esc(tail)}.`:''}else{plain+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}}else{plain+=` ISFDB title record ${id}.`;html+=` ISFDB title record ${id}.`}return {plain,html}}
 function workCitationSection(id,data,work){const citation=cmsDossierCitationParts(id,data,work);return `<section class="section research-addon"><h3>Working CMS citation</h3><div class="citation-line" data-citation="${attr(citation.plain)}">${citation.html}</div><div class="mini-actions"><button class="btn copy-work-citation" data-citation="${attr(citation.plain)}">Copy citation</button><button class="btn cite-note">Copy ISFDB note</button><button class="btn cite-bibliography">Copy ISFDB bibliography</button></div><p class="research-note">The working citation is built from the first retained publication appearance. Use the ISFDB buttons for record-level citation.</p></section>`}
 function workFamilySection(work){if(!work)return '';const rows=[`<div class="datum"><b>Root record</b><span>${titleIdChipList([work.rootTitleId])}</span></div>`,`<div class="datum"><b>Canonical record</b><span>${titleIdChipList([work.canonicalTitleId])}</span></div>`,`<div class="datum"><b>Family records</b><span>${titleIdChipList(work.familyTitleIds)}</span></div>`];if(work.alternateTitleIds?.length)rows.push(`<div class="datum"><b>Alternate titles</b><span>${titleIdChipList(work.alternateTitleIds)}</span></div>`);if(work.serializationTitleIds?.length)rows.push(`<div class="datum"><b>Serializations</b><span>${titleIdChipList(work.serializationTitleIds)}</span></div>`);if(work.translationTitleIds?.length)rows.push(`<div class="datum"><b>Translated records</b><span>${titleIdChipList(work.translationTitleIds)}</span></div>`);return `<section class="section research-addon"><h3>Variant family map</h3><div class="metadata">${rows.join('')}</div><p class="research-note">The family map is built from ISFDB parent-title relationships inside the scoped Lafferty extract.</p></section>`}
-function workReviewsSection(work){if(!work)return '';const ids=new Set(normalizedTitleIds(work.familyTitleIds)),reviews=(state.expansion.materials?.reviewsOfLaffertyWorks||[]).filter(r=>(r.subjects||[]).some(s=>ids.has(Number(s.titleId))));if(!reviews.length)return '';const groups=groupedMaterials('reviews',reviews),limited=researchLimited(groups,12),rows=limited.rows.map(g=>`<tr><td>${materialRecordLinks(g,'Review')}</td><td>${materialPeople(g.reviewers)}</td><td>${materialPubLinks(g,2)}</td><td><span class="id">${esc(materialRecordNos(g))}</span></td></tr>`);return `<section class="section research-addon"><h3>Reviews of this work</h3>${researchTable(['Review record','Reviewer','Publication','Record nos.'],rows)}${limited.limited?`<p class="limit-note">Showing ${nf.format(limited.limit)} of ${nf.format(limited.total)} grouped review records.</p>`:''}</section>`}
 
 function dossierChip(label,value){return `<span class="source-chip"><b>${esc(label)}</b>${esc(value)}</span>`}
 function completionEventDetail(c,currentTitle){const bits=[];if(completionEvidenceNote(c))bits.push(completionEvidenceNote(c));if(researchSearch(c.title)!==researchSearch(currentTitle))bits.push(`supplied as ${plainStyledTitle(c.title,c.kind==='novel'?'NOVEL':'SHORTFICTION','English',c.kind!=='novel'&&!c.matchedTitleId)}`);if(c.revision)bits.push(`revision: ${revisionDisplay(c.revision)}`);if(c.card)bits.push(`card: ${c.card}`);if(c.notes)bits.push(c.notes);return bits.length?bits.map(esc).join('<br>'):`<span class="id">completion ${esc(c.id)}</span>`}
@@ -773,7 +909,7 @@ function sourceChip(label,value,kind='context'){return `<span class="source-chip
 function familyRole(work,id){const n=Number(id),inspectIds=work?work['un'+'resolvedTitleIds']||[]:[];if(!work)return 'Title record';if(n===Number(work.canonicalTitleId))return 'Canonical work';if((work.translationTitleIds||[]).includes(n))return 'Translation';if((work.alternateTitleIds||[]).includes(n))return 'Alternate title';if((work.serializationTitleIds||[]).includes(n))return 'Serialization';if((work.recordVariantIds||[]).includes(n))return 'Variant record';if(inspectIds.includes(n))return 'Family record to inspect';return 'Family member'}
 function titleLinkForId(id){const item=currentTitleItem(id),title=researchText(item?.title||item?.canonicalTitle||`Title ${id}`),type=item?.type||item?.canonicalType||'SHORTFICTION',language=item?.language||'English';return researchTitleButton({titleId:Number(id),title,type,language,sourceUrl:item?.sourceUrl},title)}
 function familyMapSection(work){if(!work||!(work.familyTitleIds||[]).length)return '';const ids=[...new Set(work.familyTitleIds||[])],rows=ids.map(id=>{const item=currentTitleItem(id),tr=state.translationByTitleId?.get(Number(id)),language=item?.language||tr?.language||'Not recorded',date=item?.date||tr?.date||'',type=item?.type||tr?.type||'';return `<tr><td>${esc(familyRole(work,id))}</td><td>${titleLinkForId(id)}</td><td>${esc(language)}</td><td>${displayDate(date)}</td><td>${esc(type||'Not recorded')}</td><td><span class="id">T ${esc(id)}</span></td></tr>`});return `<section class="section research-addon"><h3>Variant family map</h3><p class="research-note">The family table collapses ISFDB parent, variant, serialization, and translation records under the canonical Lafferty work.</p>${researchTable(['Role','Title','Language','Date','Type','Record no.'],rows)}</section>`}
-function relatedReviewsForWork(work,id){const ids=new Set((work?.familyTitleIds?.length?work.familyTitleIds:[id]).map(Number)),rows=[];for(const tid of ids){for(const r of state.reviewsBySubjectTitleId?.get(tid)||[])rows.push(r)}return uniqueBy(rows,r=>r.titleId||`${r.title}|${r.date}`).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||researchText(a.title).localeCompare(researchText(b.title)))}
+function relatedReviewsForWork(work,id){const ids=new Set((work?.familyTitleIds?.length?work.familyTitleIds:[id]).map(Number)),rows=[];for(const tid of ids){for(const r of state.reviewsBySubjectTitleId?.get(tid)||[])rows.push(r)}return uniqueBy(rows,r=>r.reviewKey||r.titleId||`${r.title}|${r.date}`).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||researchText(a.title).localeCompare(researchText(b.title)))}
 function directMaterialsForWork(work,id){const ids=new Set((work?.familyTitleIds?.length?work.familyTitleIds:[id]).map(Number)),rows=[];for(const tid of ids){for(const r of state.materialsByTitleId?.get(tid)||[])rows.push(r)}return uniqueBy(rows,r=>`${r.materialKind||''}|${r.titleId||r.title}|${r.date||''}`).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||researchText(a.title).localeCompare(researchText(b.title)))}
 function materialKindLabel(kind){return {reviewsWrittenByLafferty:'Review by Lafferty',interviewsOfLafferty:'Interview',essaysByLafferty:'Essay',coverArt:'Cover art'}[kind]||'Material'}
 function relatedMaterialsSection(id,work){const reviews=relatedReviewsForWork(work,id),direct=directMaterialsForWork(work,id),reviewRows=reviews.slice(0,12).map(r=>`<tr><td>${researchTitleButton({titleId:r.titleId,title:r.title,type:r.type,language:r.language,sourceUrl:r.sourceUrl})}</td><td>${materialPeople(r.reviewers)}</td><td>${displayDate(r.date)}</td><td>${materialPubLinks({publications:r.publications||[],publicationGroups:groupedMaterialPublications(r.publications||[])})}</td><td><span class="id">T ${r.titleId}</span></td></tr>`),directRows=direct.slice(0,12).map(r=>`<tr><td>${esc(materialKindLabel(r.materialKind))}</td><td>${researchTitleButton({titleId:r.titleId,title:r.title,type:r.type,language:r.language,sourceUrl:r.sourceUrl})}</td><td>${displayDate(r.date)}</td><td>${materialPubLinks({publications:r.publications||[],publicationGroups:groupedMaterialPublications(r.publications||[])})}</td><td><span class="id">T ${r.titleId}</span></td></tr>`);if(!reviewRows.length&&!directRows.length)return '';let html='<section class="section research-addon"><h3>Related research materials</h3>';if(reviewRows.length)html+=`<h4>Reviews of this work</h4>${researchTable(['Review','Reviewer','Date','Publication','Record no.'],reviewRows)}`;if(directRows.length)html+=`<h4>Direct material records</h4>${researchTable(['Kind','Title','Date','Publication','Record no.'],directRows)}`;if(reviews.length>12)html+=`<p class="limit-note">Showing the first 12 reviews here. The Reviews tab contains the complete grouped list.</p>`;return html+'</section>'}
@@ -785,7 +921,7 @@ function cmsCitationText(kind,id,data,style){const access=new Intl.DateTimeForma
 async function copyCitation(kind,id,data,style,button){const plain=cmsCitationText(kind,id,data,style);await writeClipboard(plain,esc(plain));button.textContent='Copied'}
 function citationPreviewSection(id,data){const note=cmsCitationText('title',id,data,'note'),bib=cmsCitationText('title',id,data,'bibliography');return `<section class="section research-addon"><h3>Chicago citation</h3><div class="citation-box"><b>Note form</b>${esc(note)}</div><div class="citation-box"><b>Bibliography form</b>${esc(bib)}</div><p class="research-note">Citation text uses only fields present in the catalogue. Missing publisher, date, page, editor, and place data are not invented.</p></section>`}
 function publicationCitationPreviewSection(id,data){const note=cmsCitationText('publication',id,data,'note'),bib=cmsCitationText('publication',id,data,'bibliography');return `<section class="section research-addon"><h3>Chicago citation</h3><div class="citation-box"><b>Note form</b>${esc(note)}</div><div class="citation-box"><b>Bibliography form</b>${esc(bib)}</div><p class="research-note">Citation text uses only fields present in the catalogue.</p></section>`}
-function appendTitleResearch(id){relabelLegacyTranslationSections();pruneEmptyDossierSections();if(!expansionReady())return;$$('#detail-body .research-addon').forEach(x=>x.remove());const own=state.translationByTitleId.get(id),work=titleWork(id),data=state.selection?.kind==='title'?state.selection.data:null;let html='';if(work&&data)html+=workDossierSection(id,data,work)+workCitationSection(id,data,work)+workFamilySection(work)+workTimelineSection(id,data,work)+workReviewsSection(work);if(work&&work.translationCount){const groups=groupedTranslations(state.translationsByWorkId.get(work.workId)||[]);html+=`<section class="section research-addon"><h3>Work-family translations</h3><p class="research-note">${countLabel(work.translationCount,'translated title record')} in ${nf.format(work.translationLanguages.length)} languages, linked to ${countLabel(work.foreignPublicationCount,'foreign edition')}.</p>${researchTable(['Translated title','Language','Translator','Publications'],groups.map(translationGroupRow))}</section>`}if(own){html+=`<section class="section research-addon"><h3>Translation context</h3><div class="metadata"><div class="datum"><b>English work</b><span>${researchTitleButton({titleId:own.canonicalTitleId,title:own.canonicalTitle,type:own.canonicalType,language:'English'},researchText(own.canonicalTitle))}</span></div><div class="datum"><b>Translator</b><span>${esc(own.translatorDisplay||'Not identified in note template')}</span></div><div class="datum"><b>Foreign editions</b><span>${nf.format(own.publicationCount)}</span></div></div>${own.note?`<p class="research-note">${esc(researchText(own.note))}</p>`:''}</section>`}if(html){const first=$('#detail-body .section');if(first)first.insertAdjacentHTML('afterend',html);else $('#detail-body').insertAdjacentHTML('beforeend',html);bindResearchRows()}}
+function appendTitleResearch(id){relabelLegacyTranslationSections();pruneEmptyDossierSections();if(!expansionReady())return;$$('#detail-body .research-addon').forEach(x=>x.remove());const own=state.translationByTitleId.get(id),work=titleWork(id),data=state.selection?.kind==='title'?state.selection.data:null;let html='';if(work&&data)html+=workDossierSection(id,data,work)+workCitationSection(id,data,work)+workFamilySection(work)+workTimelineSection(id,data,work)+workReviewsSection(work);html+=reviewSourceSection(id);if(work&&work.translationCount){const groups=groupedTranslations(state.translationsByWorkId.get(work.workId)||[]);html+=`<section class="section research-addon"><h3>Work-family translations</h3><p class="research-note">${countLabel(work.translationCount,'translated title record')} in ${nf.format(work.translationLanguages.length)} languages, linked to ${countLabel(work.foreignPublicationCount,'foreign edition')}.</p>${researchTable(['Translated title','Language','Translator','Publications'],groups.map(translationGroupRow))}</section>`}if(own){html+=`<section class="section research-addon"><h3>Translation context</h3><div class="metadata"><div class="datum"><b>English work</b><span>${researchTitleButton({titleId:own.canonicalTitleId,title:own.canonicalTitle,type:own.canonicalType,language:'English'},researchText(own.canonicalTitle))}</span></div><div class="datum"><b>Translator</b><span>${esc(own.translatorDisplay||'Not identified in note template')}</span></div><div class="datum"><b>Foreign editions</b><span>${nf.format(own.publicationCount)}</span></div></div>${own.note?`<p class="research-note">${esc(researchText(own.note))}</p>`:''}</section>`}if(html){const first=$('#detail-body .section');if(first)first.insertAdjacentHTML('afterend',html);else $('#detail-body').insertAdjacentHTML('beforeend',html);bindResearchRows()}}
 function appendPublicationResearch(id){relabelLegacyTranslationSections();pruneEmptyDossierSections();if(!expansionReady())return;$$('#detail-body .research-addon').forEach(x=>x.remove());const data=state.selection?.kind==='publication'?state.selection.data:null,pub=state.foreignPublicationById.get(id);let html=data?publicationCitationPreviewSection(id,data):'';if(pub){const groups=groupedTranslations((pub.translatedTitles||[]).map(t=>state.translationByTitleId.get(t.titleId)).filter(Boolean));const rows=groups.map(g=>`<tr><td>${researchTitleButton(g.item)}${g.titleIds.length>1?`<span class="subline">${countLabel(g.titleIds.length,'source title record')}: ${g.titleIds.map(id=>`T ${id}`).join(', ')}</span>`:''}</td><td>${researchTitleButton({titleId:g.item.canonicalTitleId,title:g.item.canonicalTitle,type:g.item.canonicalType,language:'English'},researchText(g.item.canonicalTitle))}</td><td>${esc(g.item.language||'')}</td></tr>`);html+=`<section class="section research-addon"><h3>Translated Lafferty contents</h3><p class="research-note">This publication contains ${countLabel(pub.translationTitleIds.length,'translated Lafferty title record')}.</p>${researchTable(['Translated title','English work','Language'],rows)}</section>`}if(html){$('#detail-body').insertAdjacentHTML('beforeend',html);bindResearchRows()}}
 const baseResetModeControls=resetModeControls;
 resetModeControls=function(){state.scanOnly=false;const scanOnly=$('#scan-only');if(scanOnly)scanOnly.checked=false;$$('.scan-filter').forEach(x=>x.classList.toggle('hidden',state.mode!=='publications'));$('#decade').closest('.field').querySelector('span').textContent=state.mode==='works'?'Publication or completion decade':'Publication decade';if(state.mode==='works'){const works=expansionReady()?catalogueWorks():[];const types=[...new Set(works.map(w=>w.type).filter(Boolean))].sort();const decades=[...new Set(works.map(w=>decade(w.completionRecord?.sortDate||w.date)).filter(Boolean))].sort();$('#type').innerHTML='<option value="all">All types</option>'+types.map(x=>`<option value="${attr(x)}">${esc(recordTypeLabel(x))}</option>`).join('');$('#decade').innerHTML='<option value="all">All dates</option>'+decades.map(x=>`<option value="${x}">${x}</option>`).join('');$('#sort').innerHTML=[['date','Publication or completion date'],['title','Title'],['translations','Most translations'],['editions','Most foreign editions']].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');state.type='all';state.decade='all';state.role='all';state.completionStatus='all';state.sort='date';state.coreOnly=false;$('#type').value='all';$('#decade').value='all';$('#role').value='all';$('#completion-status').value='all';$('#sort').value=state.sort;$('#core-only').checked=false;$$('.mode-filter').forEach(x=>x.classList.remove('hidden'));$$('.title-filter').forEach(x=>x.classList.add('hidden'));$('#search').placeholder='Work, translation, translator, language…';return}baseResetModeControls();if(state.mode==='titles'){state.coreOnly=true;$('#core-only').checked=true;$('#core-only').disabled=true;$('#search').placeholder='Lafferty title, translation, completion record…'}else{$('#core-only').disabled=false}if(state.mode==='people'){$('#search').placeholder='Lafferty identity, reviewer, interviewer, artist…'}prepareDirectPeople()};
@@ -7916,6 +8052,13 @@ function researchWorkDocument(work) {
   for (const translation of state.translationsByWorkId?.get(work.workId) || []) {
     parts.push(researchSearchPart('metadata', researchMetadataText([translation.title, translation.plainTitle, translation.language,
       translation.translatorDisplay])));
+  }
+  for (const review of relatedReviewsForWork(work,work.canonicalTitleId)) {
+    if (!review.reviewKey) continue;
+    const scan = review.publications[0]?.fanac;
+    parts.push(researchSearchPart('metadata', researchMetadataText([
+      ...(review.reviewers||[]).map(p=>p.name), scan?.issue, scan?.dateLabel, review.container, 'FANAC'
+    ])));
   }
   for (const row of researchFamilyCompletionRows(work)) parts.push(...researchCompletionDocument(row));
   // Notes reach a work only through its recorded completion/title-ID relationship.
