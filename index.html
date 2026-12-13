@@ -514,7 +514,7 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-publication-05" data-source="05.json" data-payload-src="./data-payloads/publication-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-06" data-source="06.json" data-payload-src="./data-payloads/publication-06.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-07" data-source="07.json" data-payload-src="./data-payloads/publication-07.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-fanac2"></script>
+<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261213-fanac3"></script>
 <script type="application/gzip" id="payload-luminist-scans" data-source="luminist-scans.json" data-payload-src="./data-payloads/luminist-scans.gz.b64.txt"></script>
 <script>
 "use strict";
@@ -747,8 +747,10 @@ function reviewEntries(records, mode) {
     return r.subjects.map(subject => {
       const entry = {...r, subjects:[subject]};
       if (subject.discussion) {
-        entry.reviewKind = 'story';
-        entry.container = r.subjects[0].plainTitle;
+        if (!r.reviewLabel) {
+          entry.reviewKind = 'story';
+          entry.container = r.subjects[0].plainTitle;
+        }
         entry.publications = r.publications.map(p => p.fanac
           ? {...p, fanac:{...p.fanac, ...subject.discussion}} : p);
         if (!r.titleId) entry.sourceUrl = subject.discussion.url;
@@ -782,7 +784,9 @@ function reviewReference(r) {
 function reviewByline(r) {
   if (r.bylineNote) return '<span class="subline">'+esc(r.bylineNote)+'</span>';
   const variant = r.variantRecord ? '<span class="subline">'+materialPeople(r.variantRecord.reviewers)+'</span>' : '';
-  return materialPeople(r.reviewers) + variant;
+  const credit = r.attributionNote ? '<span class="subline">'+
+    (r.attributionSource ? comparisonLink(r.attributionSource,esc(r.attributionNote)) : esc(r.attributionNote))+'</span>' : '';
+  return materialPeople(r.reviewers) + credit + variant;
 }
 
 function reviewPublication(r) {
@@ -795,9 +799,8 @@ function reviewPublication(r) {
       '<span class="subline">'+esc(s.pages)+'</span>'+
       [publicationRecordControl(p),coverArtLink(p,'Cover art','inline')].filter(Boolean).join(' ');
   });
-  if (r.originalScan) {
-    const s = r.originalScan;
-    links.push('<span class="subline">Earlier printing in '+comparisonLink(s.url,publicationTitle(s.issue)) +', '+esc(s.dateLabel)+', '+esc(s.pages)+'</span>');
+  for (const [s,when] of [[r.originalScan,'Earlier'],[r.laterScan,'Later']]) {
+    if (s) links.push('<span class="subline">'+when+' printing in '+comparisonLink(s.url,publicationTitle(s.issue))+', '+esc(s.dateLabel)+', '+esc(s.pages)+'</span>');
   }
   const others = r.publications.filter(p=>!p.fanac);
   if (others.length) links.push(materialPubLinks({publications:others}));
@@ -806,7 +809,7 @@ function reviewPublication(r) {
 
 function reviewSearchText(r) {
   return researchNormalizeQuery([r.title, r.plainTitle, r.date, displayDate(r.date), r.reviewKind, r.container,
-    r.originalPublication, r.reviewLabel, r.originalScan?.issue, r.originalScan?.dateLabel, r.originalScan?.pages, r.bylineNote, r.titleId, r.reviewKey, r.bibliographyId, r.note,
+    r.originalPublication, r.reviewLabel, r.originalScan?.issue, r.originalScan?.dateLabel, r.originalScan?.pages, r.laterScan?.issue, r.laterScan?.dateLabel, r.laterScan?.pages, r.attributionNote, r.bylineNote, r.titleId, r.reviewKey, r.bibliographyId, r.note,
     ...(r.subjects||[]).map(s=>s.plainTitle || s.title),
     ...(r.reviewers||[]).map(p=>p.name),
     ...(r.variantRecord?.reviewers||[]).map(p=>p.name), r.variantRecord?.titleId,
@@ -8068,7 +8071,7 @@ function researchWorkDocument(work) {
     if (!review.reviewKey) continue;
     const scan = review.publications[0]?.fanac;
     parts.push(researchSearchPart('metadata', researchMetadataText([
-      ...(review.reviewers||[]).map(p=>p.name), scan?.issue, scan?.dateLabel, review.container, review.reviewLabel, review.originalScan?.issue, review.originalScan?.dateLabel, 'FANAC'
+      ...(review.reviewers||[]).map(p=>p.name), scan?.issue, scan?.dateLabel, review.container, review.reviewLabel, review.originalScan?.issue, review.originalScan?.dateLabel, review.laterScan?.issue, review.laterScan?.dateLabel, 'FANAC'
     ])));
   }
   for (const row of researchFamilyCompletionRows(work)) parts.push(...researchCompletionDocument(row));
