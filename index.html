@@ -361,7 +361,11 @@ html:has(#compare-bar:not(.hidden)){scroll-padding-bottom:7rem}
  #catalog-body tr[data-work-key]>td:first-child{text-align:center;padding-inline:6px}
  #view-catalog:has([data-mode="works"].active) #catalog-head th:nth-child(2){width:30%}
  #view-catalog:has([data-mode="works"].active) #catalog-head th:nth-child(3),#view-catalog:has([data-mode="works"].active) #catalog-head th:nth-child(4){width:19%}
- #view-catalog:has([data-mode="works"].active) .catalogue-refine-fields{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:16px}
+ #view-catalog:has([data-mode="works"].active) .catalogue-refine-fields{grid-template-columns:1.4fr .78fr 1fr .88fr 1.16fr;column-gap:12px}
+ .catalogue-refine-fields .field select{padding-inline:5px}
+}
+@media(max-width:340px){
+ #research-search-scope{padding-inline:4px}
 }
 #catalog-body tr[data-work-key]>td>.subline:first-child{margin-top:0}
 @media(min-width:360px) and (max-width:600px){
@@ -376,6 +380,17 @@ html:has(#compare-bar:not(.hidden)){scroll-padding-bottom:7rem}
 .completion-controls label,.extension-toolbar label{min-width:0}
 #materials-content td{padding:20px 16px;line-height:1.6}
 #view-materials .check{margin:0;min-height:44px;cursor:pointer}
+@media(max-width:920px){
+ #view-materials .extension-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:12px}
+ #view-materials .extension-toolbar label:first-child{grid-column:1/-1}
+}
+@media(max-width:440px){
+ #view-materials .extension-toolbar{grid-template-columns:minmax(0,1fr)}
+ #view-materials .extension-toolbar label:first-child{display:grid;gap:4px}
+}
+@media(any-pointer:coarse){
+ .catalogue-search-panel .field :is(input,select),.extension-toolbar :is(input:not([type=checkbox]),select),.pager.result-pages select{font-size:16px}
+}
 #materials-scans-only{width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;margin:0;padding:0;cursor:pointer}
 #materials-tabs{display:flex;flex-wrap:wrap;row-gap:2px}
 #materials-tabs button{white-space:normal}
@@ -531,6 +546,65 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 </style>
 
 <script defer src="./work-cards/unpublished.js"></script>
+<style id="compact-record">
+/* Constrain saved trigger coordinates if the desktop viewport shrinks. */
+#detail.local-detail{
+ left:min(var(--detail-left,12px),max(12px,100vw - 992px));
+ top:min(var(--detail-top,12px),max(12px,100vh - min(82vh,760px) - 12px))
+}
+#detail-scroll{display:contents}
+@media (max-width:760px),(max-height:540px),(pointer:coarse){
+ #detail[open], #comparison[open]{position:fixed;inset:0!important;margin:auto;width:min(980px,calc(100vw - 12px));max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);overflow:hidden}
+ dialog.glossary-popover[open]{inset:0!important;margin:auto;max-height:calc(100dvh - 12px);width:min(560px,calc(100vw - 12px));max-width:calc(100vw - 12px)}
+ dialog.glossary-popover[open] .dialog-head{max-height:47dvh;overflow:auto}
+ #detail[open]{height:calc(100dvh - 12px)}
+ #detail[open] .dialog-head{padding:6px 56px 6px 8px;min-height:57px}
+ #detail[open] .close,#comparison[open] .close{right:6px;top:6px}
+ #detail-nav{padding:0;margin:0;gap:4px}
+ #detail-nav button{padding:6px;min-width:44px}
+ #detail-scroll{display:block;position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 14px 0;overflow-wrap:anywhere}
+ #detail[open] #detail-body{padding:0 0 24px;overflow:visible}
+ #detail-title{font-size:clamp(24px,4vw,34px);font-weight:400;line-height:1.15;letter-spacing:-.02em;margin:4px 0}
+ #detail-actions{border-bottom:1px solid var(--line)}
+ #detail-actions summary{font:14px/1.4 var(--sans);padding:12px 0;min-height:44px;cursor:pointer}
+ #detail-actions .dialog-tools{padding-bottom:12px}
+ #comparison[open] .dialog-head{padding:6px 56px 6px 12px;min-height:57px}
+ #comparison .dialog-head h2{font-size:22px}
+}
+@media(max-height:400px){
+ #ral-card-viewer[open] .ral-bar,#ral-card-viewer[open] .ral-credit{padding:5px 10px}
+ #ral-card-viewer[open] .ral-stage{min-height:60px}
+ #ral-card-viewer[open] h2{font-size:18px}
+ dialog.glossary-popover[open] .dialog-head{padding:6px 56px 6px 12px;min-height:57px;display:flex;align-items:center;gap:8px}
+ dialog.glossary-popover[open] .dialog-head h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+ dialog.glossary-popover[open] .glossary-copy-link{margin:0 0 0 auto;flex:none}
+ dialog.glossary-popover[open] .close{top:6px;right:6px}
+ dialog.glossary-popover[open] .eyebrow,#comparison[open] .eyebrow{display:none}
+ #comparison[open] .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #comparison[open] h2{font-size:18px;margin:0}
+ #comparison[open] .dialog-tools .btn{padding:4px 8px}
+}
+</style>
+<style id="catalogue-touch">
+:is(.catalogue-search-panel,#detail-actions) summary{list-style:none}
+:is(.catalogue-search-panel,#detail-actions) summary::-webkit-details-marker{display:none}
+:is(.catalogue-search-panel,#detail-actions) summary::before{content:"";display:inline-block;width:.45em;height:.45em;margin:0 .65em .12em .1em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+:is(.catalogue-search-panel details,#detail-actions)[open]>summary::before{transform:rotate(45deg);vertical-align:.12em}
+@media(any-pointer:coarse) {
+ #view-completion .completion-controls :is(input,select),#view-chronology .chronology-controls select{font-size:16px}
+ .completion-entry .completion-date a,.year-item button.open-title{display:inline-flex;align-items:center;min-height:44px}
+ .work-date-link{display:inline-block;padding-block:10px;margin-block:-10px}
+}
+/* Leave room below long publication titles in shallow desktop windows. */
+@media(min-width:761px) and (min-height:541px) and (max-height:740px) and (pointer:fine) {
+ #detail.local-detail .dialog-head{padding:10px 64px 8px 15px}
+ #detail.local-detail .dialog-head #detail-title{font-size:clamp(21px,2vw,24px);line-height:1.1;margin:4px 0}
+}
+@media(max-height:355px) {
+ html.aae-embedded .masthead{position:static}
+ html.aae-embedded{scroll-padding-top:8px}
+}
+</style>
 </head>
 <body>
 <div class="loading" id="loading"><div class="loading-card"><p class="eyebrow">A catalogue of the works of</p><h1>R. A. Lafferty</h1><p id="loading-message">Opening the catalogue and its connected records.</p><div class="progress"><span></span></div></div></div>
@@ -567,12 +641,12 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
   <main class="shell hidden" id="view-materials">
     <div class="view-head"><div><p class="eyebrow">Critical reception</p><h2>Reviews</h2></div></div>
     <div class="catalog-modes extension-tabs" id="materials-tabs"><button data-material-view="reviews" class="active">All on Lafferty</button><button data-material-view="notices">Reviews and notices</button><button data-material-view="criticism">Criticism</button><button data-material-view="correspondence">Correspondence</button><button data-material-view="reviewsBy">Reviews by Lafferty</button></div>
-    <div class="extension-toolbar"><label><span>Search</span><input id="materials-search" type="search" placeholder="Work, author, or publication…"></label><label class="check"><input id="materials-scans-only" type="checkbox"> Available scan links</label><button class="btn" id="export-materials">Export reviews</button></div>
+    <div class="extension-toolbar"><label><span>Search</span><input id="materials-search" type="search" placeholder="Work, author, issue…"></label><label class="check"><input id="materials-scans-only" type="checkbox"> Available scan links</label><button class="btn" id="export-materials">Export reviews</button></div>
     <section id="materials-content"><div class="empty">Loading material indexes.</div></section>
   </main>
   <main class="shell hidden" id="view-analysis"><div class="analysis-grid"><section class="panel"><h3>Core records by type</h3><div class="bars" id="type-bars"></div></section><section class="panel"><h3>Core records by decade</h3><div class="bars" id="decade-bars"></div></section><section class="panel"><h3>Language of record</h3><div class="bars" id="language-bars"></div></section><section class="panel"><h3>Leading publishers</h3><div class="bars" id="publisher-bars"></div></section><section class="panel wide"><h3>Most frequently recorded appearances</h3><div class="rank" id="most-reprinted"></div></section></div></main>
   </div>
-<dialog id="detail"><div class="dialog-head"><button class="close" aria-label="Close">×</button><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><div class="dialog-tools" id="detail-tools"></div></div><div class="dialog-body" id="detail-body"></div></dialog>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><button class="close" aria-label="Close">×</button><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><div class="dialog-tools" id="detail-tools"></div></div><div id="detail-scroll"><div class="dialog-body" id="detail-body"></div></div></dialog>
 <dialog id="comparison" aria-labelledby="comparison-title"><div class="dialog-head"><button class="close" aria-label="Close">×</button><p class="eyebrow">Comparative bibliography</p><h2 id="comparison-title">Selected Lafferty records</h2></div><div class="dialog-body"><section class="section"><div class="compare-grid" id="compare-content" role="region" aria-label="Work comparison" tabindex="0"></div></section></div></dialog>
 <div class="compare-bar hidden" id="compare-bar"><div><span role="status" aria-atomic="true"><b id="compare-count">0</b> <span id="compare-noun">records</span> selected for comparison</span><span id="compare-hint">Press Enter to compare.</span></div><div class="actions"><button class="btn" id="open-compare" aria-haspopup="dialog" aria-controls="comparison">Compare</button><button class="btn" id="clear-compare">Clear</button></div></div>
 <script type="application/gzip" id="payload-tulsa-archive" data-source="tulsa_archive.json" data-payload-src="./data-payloads/tulsa-archive.gz.b64.txt?v=20261213-composition1"></script>
@@ -650,7 +724,7 @@ function beginRecordRequest(kind,id,show=true){
   }
   invalidateRecordRequest('new record');
   const request={serial:++recordRequests.serial,kind,id,show:show!==false,status:'loading',cancelled:false,
-    scrollTop:show===false?$('#detail-body')?.scrollTop||0:0};
+    scrollTop:show===false?recordScroller()?.scrollTop||0:0};
   recordRequests.current=request;
   state.selection=null;
   return request;
@@ -1430,8 +1504,33 @@ function recordTriggerFromEvent(event){const control=event.target.closest('.open
 function viewportSize(){return {width:Math.max(document.documentElement.clientWidth||0,window.innerWidth||0),height:Math.max(document.documentElement.clientHeight||0,window.innerHeight||0)}}
 function positionDetailNearTrigger(){const detail=$('#detail');if(!detail)return;detail.classList.add('local-detail');const trigger=detailNavigation.lastTrigger,size=viewportSize(),width=Math.min(980,Math.max(320,size.width-24)),height=Math.min(760,Math.max(360,size.height*.82));let left=trigger?trigger.left:Math.round((size.width-width)/2),top=trigger?trigger.top-18:24;if(left+width>size.width-12)left=size.width-width-12;if(left<12)left=12;if(top+height>size.height-12)top=Math.max(12,size.height-height-12);if(top<12)top=12;detail.style.setProperty('--detail-left',`${Math.round(left)}px`);detail.style.setProperty('--detail-top',`${Math.round(top)}px`)}
 
-function resetDetailScroll(){const detail=$('#detail'),body=$('#detail-body');if(detail)detail.scrollTop=0;if(body)body.scrollTop=0}
-function installDetailNavigationControls(){const head=$('#detail .dialog-head');if(!head)return;let nav=$('#detail-nav');if(!nav){head.insertAdjacentHTML('afterbegin','<div class="dialog-nav" id="detail-nav"><button type="button" class="detail-nav-button detail-back">Back</button><button type="button" class="detail-nav-button detail-return">Return to List</button><button type="button" class="detail-nav-button detail-top">Top</button></div>');nav=$('#detail-nav')}const back=nav.querySelector('.detail-back'),ret=nav.querySelector('.detail-return'),top=nav.querySelector('.detail-top');back.onclick=detailBack;ret.onclick=returnToDetailOrigin;top.onclick=()=>{$('#detail-body')?.scrollTo({top:0,behavior:'smooth'})};updateDetailNavigationControls()}
+// Give the record and its tools one scrolling area on small screens.
+const compactRecord = matchMedia('(max-width: 760px), (max-height: 540px), (pointer: coarse)');
+function recordScroller(){return compactRecord.matches ? $('#detail-scroll') : $('#detail-body')}
+function arrangeRecord(){
+  const head = $('#detail .dialog-head'), scroll = $('#detail-scroll');
+  const intro = [$('#detail-kicker'), $('#detail-title')], tools = $('#detail-tools');
+  const active = document.activeElement;
+  const restoreTool = tools.contains(active);
+  const restoreSummary = active?.matches('#detail-actions summary');
+  if (compactRecord.matches) {
+    const actions = document.createElement('details');
+    actions.id = 'detail-actions';
+    actions.innerHTML = '<summary>Links, citations and export</summary>';
+    actions.open = restoreTool;
+    actions.append(tools);
+    scroll.prepend(...intro, actions);
+  } else if ($('#detail-actions')) {
+    head.append(...intro, tools);
+    $('#detail-actions').remove();
+  }
+  if (restoreTool) active.focus();
+  else if (restoreSummary) tools.querySelector('button,a[href]')?.focus();
+}
+compactRecord.addEventListener('change', arrangeRecord);
+arrangeRecord();
+function resetDetailScroll(){const detail=$('#detail'),body=recordScroller();if($('#detail-actions'))$('#detail-actions').open=false;if(detail)detail.scrollTop=0;if(body)body.scrollTop=0}
+function installDetailNavigationControls(){const head=$('#detail .dialog-head');if(!head)return;let nav=$('#detail-nav');if(!nav){head.insertAdjacentHTML('afterbegin','<div class="dialog-nav" id="detail-nav"><button type="button" class="detail-nav-button detail-back">Back</button><button type="button" class="detail-nav-button detail-return">Return to List</button><button type="button" class="detail-nav-button detail-top">Top</button></div>');nav=$('#detail-nav')}const back=nav.querySelector('.detail-back'),ret=nav.querySelector('.detail-return'),top=nav.querySelector('.detail-top');back.onclick=detailBack;ret.onclick=returnToDetailOrigin;top.onclick=()=>{recordScroller()?.scrollTo({top:0,behavior:'smooth'})};updateDetailNavigationControls()}
 
 
 
@@ -8358,9 +8457,9 @@ appendTitleResearch=function(id){pruneAppendTitleResearch(id);pruneDetailForEleg
 const pruneAppendPublicationResearch=appendPublicationResearch;
 appendPublicationResearch=function(id){pruneAppendPublicationResearch(id);pruneDetailForElegance()}
 const pruneOpenTitle=openTitle;
-openTitle=async function(id,show=true){const request=beginRecordRequest('title',id,show);if(!request)return null;try{await pruneOpenTitle(request.id,show,request);if(!recordRequestCanCommit(request)||request.status!=='loaded')return null;pruneDetailForElegance();if(show===false)$('#detail-body').scrollTop=request.scrollTop;return request}catch(error){showRecordRequestError(request,error);return recordRequestCanCommit(request)?request:null}}
+openTitle=async function(id,show=true){const request=beginRecordRequest('title',id,show);if(!request)return null;try{await pruneOpenTitle(request.id,show,request);if(!recordRequestCanCommit(request)||request.status!=='loaded')return null;pruneDetailForElegance();if(show===false)recordScroller().scrollTop=request.scrollTop;return request}catch(error){showRecordRequestError(request,error);return recordRequestCanCommit(request)?request:null}}
 const pruneOpenPublication=openPublication;
-openPublication=async function(id,show=true){const request=beginRecordRequest('publication',id,show);if(!request)return null;try{await pruneOpenPublication(request.id,show,request);if(!recordRequestCanCommit(request)||request.status!=='loaded')return null;pruneDetailForElegance();if(show===false)$('#detail-body').scrollTop=request.scrollTop;return request}catch(error){showRecordRequestError(request,error);return recordRequestCanCommit(request)?request:null}}
+openPublication=async function(id,show=true){const request=beginRecordRequest('publication',id,show);if(!request)return null;try{await pruneOpenPublication(request.id,show,request);if(!recordRequestCanCommit(request)||request.status!=='loaded')return null;pruneDetailForElegance();if(show===false)recordScroller().scrollTop=request.scrollTop;return request}catch(error){showRecordRequestError(request,error);return recordRequestCanCommit(request)?request:null}}
 const pruneInit=init;
 init=async function(){await pruneInit();removePublicNavigationNoise();if(state.view==='catalog'&&state.mode!=='works'&&!location.hash)setMode('works')}
 
@@ -8894,7 +8993,8 @@ function syncResearchSearchControls() {
   if (!field) return;
   field.classList.toggle('hidden', state.mode !== 'works');
   $('#research-search-scope').value = state.researchSearchScope || 'all';
-  if (state.mode === 'works') $('#search').placeholder = 'Title, character, place, synopsis…';
+  if (state.mode === 'works') $('#search').placeholder = 'Title, character, place…';
+  if (state.mode === 'publications') $('#search').placeholder = 'Title, publisher, ISBN…';
 }
 
 
