@@ -522,7 +522,7 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-publication-05" data-source="05.json" data-payload-src="./data-payloads/publication-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-06" data-source="06.json" data-payload-src="./data-payloads/publication-06.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-07" data-source="07.json" data-payload-src="./data-payloads/publication-07.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261214-reception1"></script>
+<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261214-reception2"></script>
 <script type="application/gzip" id="payload-luminist-scans" data-source="luminist-scans.json" data-payload-src="./data-payloads/luminist-scans.gz.b64.txt"></script>
 <script>
 "use strict";
@@ -759,8 +759,11 @@ function reviewEntries(records, mode) {
           entry.reviewKind = 'story';
           entry.container = r.subjects[0].plainTitle;
         }
-        entry.publications = r.publications.map(p => p.fanac
-          ? {...p, fanac:{...p.fanac, ...subject.discussion}} : p);
+        entry.publications = r.publications.map(p => {
+          if (p.fanac) return {...p, fanac:{...p.fanac, ...subject.discussion}};
+          if (p.reading) return {...p, reading:{...p.reading, ...subject.discussion}};
+          return p;
+        });
         if (subject.reprintDiscussion && r.laterScan) entry.laterScan = {...r.laterScan, ...subject.reprintDiscussion};
         if (!r.titleId) entry.sourceUrl = subject.discussion.url;
       }
