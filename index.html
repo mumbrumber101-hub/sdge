@@ -522,7 +522,7 @@ tr[data-work-key]:hover>.work-identity .work-toggle{color:var(--red)}
 <script type="application/gzip" id="payload-publication-05" data-source="05.json" data-payload-src="./data-payloads/publication-05.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-06" data-source="06.json" data-payload-src="./data-payloads/publication-06.gz.b64.txt"></script>
 <script type="application/gzip" id="payload-publication-07" data-source="07.json" data-payload-src="./data-payloads/publication-07.gz.b64.txt"></script>
-<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261214-reception2"></script>
+<script type="application/gzip" id="payload-research-expansion" data-source="research_expansion.json" data-payload-src="./data-payloads/research-expansion.gz.b64.txt?v=20261214-reception3"></script>
 <script type="application/gzip" id="payload-luminist-scans" data-source="luminist-scans.json" data-payload-src="./data-payloads/luminist-scans.gz.b64.txt"></script>
 <script>
 "use strict";
@@ -824,7 +824,7 @@ function reviewPublication(r) {
       [publicationRecordControl(p),coverArtLink(p,'Cover art','inline')].filter(Boolean).join(' ');
   });
   for (const [s,when] of [[r.originalScan,'Earlier'],[r.laterScan,'Later']]) {
-    if (s) links.push('<span class="subline">'+when+' printing in '+comparisonLink(s.url,publicationTitle(s.issue))+', '+esc(s.dateLabel)+', '+esc(s.pages)+'</span>');
+    if (s) links.push('<span class="subline">'+when+' printing in '+comparisonLink(s.url,publicationTitle(s.issue))+', '+esc(s.dateLabel)+(s.pages ? ', '+esc(s.pages) : '')+'</span>');
   }
   const others = r.publications.filter(p=>!p.fanac && !p.reading);
   if (others.length) links.push(materialPubLinks({publications:others}));
