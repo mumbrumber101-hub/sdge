@@ -1334,7 +1334,13 @@ function citationContributors(data) {
 }
 function citationAuthors(data,work){const names=uniqueBy((work?.authors?.length?work.authors:citationContributors(data).map(p=>p.displayName)).map(researchText).filter(Boolean),x=>researchSearch(x));return names.join(', ')||'R. A. Lafferty'}
 function citationYear(value){const v=String(value||'');return validResearchDate(v)?v.slice(0,4):''}
-function cmsDossierCitationParts(id,data,work){const type=data.record.title_ttype,language=titleLanguageFor(id,data),title=researchText(data.displayTitle),authors=citationAuthors(data,work),first=firstAnyPublicationGroup(data),plainTitle=punctuatedTitle(title,type,language,'.',false),htmlTitle=punctuatedTitle(title,type,language,'.',true);let plain=`${authors}. ${plainTitle}`,html=`${esc(authors)}. ${htmlTitle}`;if(first){const p=first.primary,pubTitle=researchText(p.pub_title||p.title||p.plainTitle||''),date=displayDate(publicationGroupDate(first)),publisher=researchText(p.publisher_name||p.publisher||''),year=citationYear(publicationGroupDate(first));if(SHORT_TYPES.has(type)){plain+=` ${pubTitle}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ${publicationTitle(pubTitle)}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}else if(LONG_TYPES.has(type)){const tail=[publisher,year].filter(Boolean).join(', ');plain+=tail?` ${tail}.`:'';html+=tail?` ${esc(tail)}.`:''}else{plain+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}}else{plain+=` ISFDB title record ${id}.`;html+=` ISFDB title record ${id}.`}return {plain,html}}
+function retainedIssueDate(title, date) {
+  if (!date || date === 'Undated') return '';
+  const suffix = String(title || '').split(', ').pop().trim();
+  const issue = suffix.match(/^(January|February|March|April|May|June|July|August|September|October|November|December|Spring|Summer|Fall|Autumn|Winter) (\d{4})$/i);
+  return issue && (issue[2] === date || suffix.toLowerCase() === String(date).toLowerCase()) ? '' : date;
+}
+function cmsDossierCitationParts(id,data,work){const type=data.record.title_ttype,language=titleLanguageFor(id,data),title=researchText(data.displayTitle),authors=citationAuthors(data,work),first=firstAnyPublicationGroup(data),plainTitle=punctuatedTitle(title,type,language,'.',false),htmlTitle=punctuatedTitle(title,type,language,'.',true);let plain=`${authors}. ${plainTitle}`,html=`${esc(authors)}. ${htmlTitle}`;if(first){const p=first.primary,pubTitle=researchText(p.pub_title||p.title||p.plainTitle||''),date=retainedIssueDate(pubTitle,displayDate(publicationGroupDate(first))),publisher=researchText(p.publisher_name||p.publisher||''),year=citationYear(publicationGroupDate(first));if(SHORT_TYPES.has(type)){plain+=` ${pubTitle}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ${publicationTitle(pubTitle)}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}else if(LONG_TYPES.has(type)){const tail=[publisher,year].filter(Boolean).join(', ');plain+=tail?` ${tail}.`:'';html+=tail?` ${esc(tail)}.`:''}else{plain+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${date}`:''}.`;html+=` ISFDB title record ${id}${date&&date!=='Undated'?`, ${esc(date)}`:''}.`}}else{plain+=` ISFDB title record ${id}.`;html+=` ISFDB title record ${id}.`}return {plain,html}}
 function workCitationSection(id,data,work){const citation=cmsDossierCitationParts(id,data,work);return `<section class="section research-addon"><h3>Working CMS citation</h3><div class="citation-line" data-citation="${attr(citation.plain)}">${citation.html}</div><div class="mini-actions"><button class="btn copy-work-citation" data-citation="${attr(citation.plain)}">Copy citation</button><button class="btn cite-note">Copy ISFDB note</button><button class="btn cite-bibliography">Copy ISFDB bibliography</button></div><p class="research-note">The working citation is built from the first retained publication appearance. Use the ISFDB buttons for record-level citation.</p></section>`}
 function workFamilySection(work){if(!work)return '';const rows=[`<div class="datum"><b>Root record</b><span>${titleIdChipList([work.rootTitleId])}</span></div>`,`<div class="datum"><b>Canonical record</b><span>${titleIdChipList([work.canonicalTitleId])}</span></div>`,`<div class="datum"><b>Family records</b><span>${titleIdChipList(work.familyTitleIds)}</span></div>`];if(work.alternateTitleIds?.length)rows.push(`<div class="datum"><b>Alternate titles</b><span>${titleIdChipList(work.alternateTitleIds)}</span></div>`);if(work.serializationTitleIds?.length)rows.push(`<div class="datum"><b>Serializations</b><span>${titleIdChipList(work.serializationTitleIds)}</span></div>`);if(work.translationTitleIds?.length)rows.push(`<div class="datum"><b>Translated records</b><span>${titleIdChipList(work.translationTitleIds)}</span></div>`);return `<section class="section research-addon"><h3>Variant family map</h3><div class="metadata">${rows.join('')}</div><p class="research-note">The family map is built from ISFDB parent-title relationships inside the scoped Lafferty extract.</p></section>`}
 
@@ -8546,13 +8552,13 @@ function researchCompletionDocument(row) {
   if (researchCompletionDocuments.has(row)) return researchCompletionDocuments.get(row);
   const extra = {completionId: row.id};
   const parts = [researchSearchPart('metadata', researchMetadataText([row.title, row.matchedTitle, ...(row.alteredTitles || []).map(t => t.title)]), extra)];
-  for (const text of [row.completionDate, completionDateDisplay(row.completionDate), row.dateEvidenceLabel, row.dateEvidenceNote, row.revision, row.card, row.notes, row.alteredNote]) {
+  for (const text of [row.completionDate, completionDateDisplay(row.completionDate), row.dateEvidenceLabel, row.dateEvidenceNote, row.revision, revisionDisplay(row.revision), row.card, row.notes, row.alteredNote]) {
     parts.push(researchSearchPart('completion', text, extra));
   }
   parts.push(researchSearchPart('synopsis', completionSynopsis(row), extra));
   parts.push(...researchGlossaryParts(completionGlossaryLookup(row)).map(part => ({...part, ...extra})));
   for (const record of archiveFor(row)) {
-    for (const text of [record.archiveTitle, record.description, record.identifier, record.citation,
+    for (const text of [record.archiveTitle, record.description, record.dateEvidence, record.dateRelation, record.finding, record.identifier, record.citation,
       record.box ? `Box ${record.box}, Folder ${record.folder || ''}` : '', record.archiveObjectId ? `Object ${record.archiveObjectId}` : '']) {
       parts.push(researchSearchPart('archive', text, {...extra, archiveUrl: record.url}));
     }
@@ -8725,7 +8731,9 @@ function catalogueFirstPublication(work, data) {
     const workDate = comparisonDateBounds(work.date), editionDate = comparisonDateBounds(first.pub_year);
     if (workDate && editionDate && workDate.start <= editionDate.end && editionDate.start <= workDate.end) {
       const labelDate = editionDate.precision === 'year' ? date : displayDate(first.pub_year);
-      return `${publicationTitle(researchText(first.pub_title))}, ${esc(labelDate)}`;
+      const issueTitle = researchText(first.pub_title);
+      const issueDate = retainedIssueDate(issueTitle, labelDate);
+      return publicationTitle(issueTitle) + (issueDate ? ', ' + esc(issueDate) : '');
     }
   }
   return esc(date || 'Not recorded');
@@ -9566,6 +9574,13 @@ function researchNavigationCommitRecord(route) {
   if (!$('#detail')?.open && !$('#completion-glossary-dialog')?.open) {
     researchNavigation.list = researchNavigationSnapshot();
     researchNavigation.list.focus = route;
+    if (researchNavigation.route?.kind === 'completion') {
+      const anchor = document.getElementById('completion-' + researchNavigation.route.id);
+      const rect = anchor?.getBoundingClientRect();
+      if (!rect || rect.bottom <= 0 || rect.top >= window.innerHeight) {
+        researchNavigation.route = {kind: 'list', view: state.view};
+      }
+    }
     researchNavigationWrite(true);
   }
   researchNavigation.route = route;
